@@ -1,0 +1,102 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(135deg, #ff5f9e, #ffc371);
+}
+
+.hearts::before {
+  content: "💖 💕 💗 💓 💘 💞";
+  position: fixed;
+  width: 100%;
+  top: -20px;
+  text-align: center;
+  font-size: 24px;
+  animation: fall 6s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes fall {
+  0% { top: -20px; }
+  100% { top: 100vh; }
+}
+
+#fireworks {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.lock-screen, .card {
+  background: white;
+  padding: 20px;
+  border-radius: 20px;
+  text-align: center;
+  width: 90%;
+  max-width: 360px;
+  margin: 80px auto;
+  z-index: 2;
+  position: relative;
+}
+
+.main { display: none; }
+
+.ring {
+  font-size: 40px;
+  animation: ring 1.5s infinite;
+}
+
+@keyframes ring {
+  0% { transform: rotate(0); }
+  50% { transform: rotate(20deg); }
+  100% { transform: rotate(0); }
+}
+
+.btn-row {
+  position: relative;
+  height: 60px;
+}
+
+button {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+#yes {
+  background: #ff5f9e;
+  color: white;
+}
+
+#no {
+  background: #ccc;
+  position: absolute;
+  left: 140px;
+  top: 0;
+  transition: left 0.2s ease, top 0.2s ease;
+}
+
+.popup {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+}
+
+.popup-box {
+  background: white;
+  color: black;
+  padding: 20px;
+  border-radius: 20px;
+  width: 90%;
+  max-width: 320px;
+  text-align: center;
+}
